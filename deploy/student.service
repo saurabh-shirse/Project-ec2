@@ -1,0 +1,13 @@
+[Unit]
+After=network.target mariadb.service
+
+[Service]
+Environment=SPRING_DATASOURCE_URL=jdbc:mariadb://localhost:3306/student_db
+Environment=SPRING_DATASOURCE_USERNAME=appuser
+Environment=SPRING_DATASOURCE_PASSWORD=CHANGE_ME
+Environment=SPRING_JPA_HIBERNATE_DDLAUTO=update
+ExecStart=/usr/bin/java -jar /opt/student.jar
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
