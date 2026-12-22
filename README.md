@@ -58,3 +58,8 @@ EXIT;
 5. DB_NAME
 
 CHANGES DONE BY DEV
+
+## AWS Deployment
+Deployed on AWS EC2 with MariaDB, Nginx and systemd.
+
+Original project: https://github.com/ramsahu360/Student-Registration
