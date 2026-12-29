@@ -1,0 +1,37 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('git-pull') {
+            steps {
+                git branch: 'main', url: 'https://github.com/saurabh-shirse/Infra-creation-terraform.git'
+            }
+        }
+
+        stage('terraform init') {
+            steps {
+                sh 'terraform init'
+            }
+        }
+
+        stage('terraform plan') {
+            steps {
+                sh 'terraform plan'
+            }
+        }
+
+        stage('terraform Approval') {
+            steps {
+                timeout(time: 2, unit: 'MINUTES') {
+                    input message: 'All ok, shall we proceed?', ok: 'approve'
+                }
+            }
+        }
+
+        stage('terraform apply') {
+            steps {
+                sh 'terraform apply -auto-approve'
+            }
+        }
+    }
+}
