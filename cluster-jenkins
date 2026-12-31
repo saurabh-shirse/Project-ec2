@@ -4,7 +4,7 @@ provider "aws" {
 
 terraform {
   backend "s3" {
-    bucket = "saurabh-eks-tfstate-2026-43"
+    bucket = "saurabh-eks-tfstate-43-202612311310 "
     key    = "state/terraform.tfstate"
     region = "ap-southeast-1"
   }
